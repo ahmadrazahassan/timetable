@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: #00b67b;
+  --color-primary-hover: #00a06c;
+  --color-primary-light: #00b67b12;
+  --color-primary-muted: #00b67b22;
+
+  --color-g-50: #f7f7f7;
+  --color-g-100: #efefef;
+  --color-g-200: #e0e0e0;
+  --color-g-300: #cccccc;
+  --color-g-400: #999999;
+  --color-g-500: #666666;
+  --color-g-600: #555555;
+  --color-g-700: #3d3d3d;
+  --color-g-800: #2a2a2a;
+  --color-g-900: #1a1a1a;
+  --color-g-950: #0d0d0d;
+
+  --color-surface: #ffffff;
+  --color-bg: #f7f7f7;
+  --color-danger: #dc2626;
+  --color-danger-muted: #dc262612;
+  --color-warning: #f59e0b;
+  --color-lab-bg: #f0e6ff;
+  --color-lab-text: #7c3aed;
+  --color-lecture-bg: #e8f4f8;
+  --color-lecture-text: #0369a1;
+
+  --font-heading: 'Plus Jakarta Sans', var(--font-jakarta-fallback, system-ui, sans-serif);
+  --font-body: 'DM Sans', var(--font-dm-fallback, system-ui, sans-serif);
+}
+
+* { box-sizing: border-box; }
+
+html[data-scroll-behavior="smooth"] { scroll-behavior: smooth; }
+
+body {
+  background: var(--color-bg);
+  color: var(--color-g-900);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: white;
+}
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-g-300); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-g-400); }
+
+/* Print — only the timetable, nothing else */
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+  html, body {
+    background: white !important;
+    color: black !important;
+    font-size: 9pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  /* Hide everything except .print-only */
+  body > * { display: none !important; }
+  .no-print { display: none !important; }
+  .print-only {
+    display: block !important;
+    position: static !important;
+    visibility: visible !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .print-full-width { width: 100% !important; max-width: 100% !important; }
+  /* Allow .print-only through even when parent is hidden */
+  body > div { display: block !important; }
+  body > div > * { display: none !important; }
+  body > div > .print-only { display: block !important; }
+}
+
+/* Timetable grid */
+.tt-grid { border-collapse: collapse; width: 100%; }
+.tt-grid th, .tt-grid td { border: 1px solid var(--color-g-200); vertical-align: middle; text-align: center; }
+.tt-grid th {
+  background: var(--color-g-900);
+  color: white;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.68rem;
+  padding: 10px 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.tt-grid .time-cell {
+  background: var(--color-g-900);
+  color: white;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 0.62rem;
+  padding: 10px 6px;
+  text-align: center;
+  min-width: 72px;
+  white-space: nowrap;
+}
+
+.tt-cell {
+  min-height: 56px;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: background 0.1s ease;
+  position: relative;
+  vertical-align: middle;
+  text-align: center;
+}
+.tt-cell:hover { background: var(--color-primary-light); }
+.tt-cell.active { outline: 2px solid var(--color-primary); outline-offset: -2px; background: var(--color-primary-light); }
+.tt-cell.is-lab { background: var(--color-lab-bg); }
+.tt-cell.is-lec { background: var(--color-lecture-bg); }
+.tt-cell.is-clash { background: var(--color-danger-muted); }
+
+/* Pulse dot */
+.anim-pulse-dot { animation: pulseDot 2s ease-in-out infinite; }
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* General anims */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scaleIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+.anim-fade-up { animation: fadeUp 0.3s ease-out; }
+.anim-fade { animation: fadeIn 0.2s ease-out; }
+.anim-scale { animation: scaleIn 0.2s ease-out; }
+
+.focus-ring:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+@media print {
+  .tt-grid { border-collapse: collapse; width: 100%; }
+  .tt-grid th { font-size: 8pt; padding: 6px 6px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tt-grid .time-cell { font-size: 7pt; padding: 5px 4px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tt-cell { min-height: 36px; padding: 5px 6px; font-size: 8pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tt-cell.is-lab { background: #f0e6ff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tt-cell.is-lec { background: #e8f4f8 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
